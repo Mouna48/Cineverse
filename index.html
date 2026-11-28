@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cineverse</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    // Aplica el tema guardado antes de pintar la página
+    try {
+      var savedTheme = localStorage.getItem("theme");
+      if (savedTheme) {
+        document.documentElement.setAttribute("data-theme", savedTheme);
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+
+  <header class="header">
+    <a href="index.html" class="logo">
+      <svg class="logo-icon" viewBox="0 0 48 48" width="36" height="36" aria-hidden="true">
+        <defs>
+          <linearGradient id="logo-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" style="stop-color: var(--accent)"/>
+            <stop offset="1" style="stop-color: var(--accent-2)"/>
+          </linearGradient>
+        </defs>
+        <ellipse cx="24" cy="24" rx="19" ry="8" transform="rotate(-30 24 24)" fill="none" stroke="url(#logo-grad)" stroke-width="2.5"/>
+        <path d="M19 15 L33 24 L19 33 Z" fill="url(#logo-grad)"/>
+        <circle cx="40.5" cy="14.5" r="3" fill="currentColor"/>
+      </svg>
+      <span>Cineverse</span>
+    </a>
+
+    <nav class="nav">
+      <span class="nav-pill" id="nav-pill"></span>
+      <a href="index.html?view=home" class="nav-btn" data-view="home">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+        <span data-i18n="nav_home">Home</span>
+      </a>
+      <a href="index.html?view=top" class="nav-btn" data-view="top">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15 9 22 9.5 17 14.5 18.5 22 12 18 5.5 22 7 14.5 2 9.5 9 9"/></svg>
+        <span data-i18n="nav_top">Top Rated</span>
+      </a>
+      <a href="index.html?view=favorites" class="nav-btn" data-view="favorites">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+        <span data-i18n="nav_fav">Favorites</span>
+        <span id="fav-count">0</span>
+      </a>
+    </nav>
+
+    <div class="header-right">
+      <form id="search-form" class="search-form" role="search">
+        <input type="search" id="search-input" placeholder="Search movies..." data-i18n-placeholder="search_placeholder">
+        <button type="submit" class="search-btn" aria-label="Search">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="M20 20l-4-4"/>
+          </svg>
+        </button>
+      </form>
+
+      <select id="lang-select" class="lang-select" aria-label="Language">
+        <option value="en">EN</option>
+        <option value="es">ES</option>
+      </select>
+
+      <button id="theme-btn" class="icon-btn" title="Change theme" data-i18n-title="theme_title">☀</button>
+    </div>
+  </header>
+
+  <!-- Portada -->
+  <section id="hero" class="hero">
+    <div id="hero-bg" class="hero-bg"></div>
+    <div class="hero-content">
+      <p class="hero-small" data-i18n="hero_small">Welcome to Cineverse</p>
+      <h1 data-i18n="hero_title">Find your next favorite movie</h1>
+      <p class="hero-text" data-i18n="hero_text">Explore what everyone is watching, browse by genre and save the movies you love to your own list.</p>
+      <div class="hero-buttons">
+        <a href="#popular-section" class="btn-primary" data-i18n="hero_explore">Explore movies</a>
+        <a id="hero-link" href="#" class="btn-secondary">
+          <span data-i18n="hero_featured">Featured:</span> <span id="hero-title">...</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <main class="container">
+
+    <!-- Inicio -->
+    <section id="view-home">
+      <h2 id="popular-section" class="section-title" data-i18n="popular_title">Popular right now</h2>
+      <div id="popular" class="movies-grid"></div>
+
+      <h2 class="section-title" data-i18n="genres_title">Browse by genre</h2>
+      <div id="genres" class="genres"></div>
+      <div id="genre-movies" class="movies-grid"></div>
+    </section>
+
+    <!-- Mejor valoradas -->
+    <section id="view-top" class="hidden">
+      <h2 class="section-title" data-i18n="top_title">Top rated of all time</h2>
+      <div id="top-movies" class="movies-grid"></div>
+    </section>
+
+    <!-- Favoritas -->
+    <section id="view-favorites" class="hidden">
+      <h2 class="section-title" data-i18n="fav_title">My favorites</h2>
+      <div id="favorites" class="movies-grid"></div>
+    </section>
+
+    <!-- Resultados de búsqueda -->
+    <section id="view-search" class="hidden">
+      <h2 id="search-title" class="section-title"></h2>
+      <div id="search-results" class="movies-grid"></div>
+    </section>
+
+    <p id="message" class="message hidden"></p>
+  </main>
+
+  <footer class="footer">
+    <p data-i18n="footer_tmdb">This website uses TMDB and the TMDB APIs but is not endorsed, certified, or otherwise approved by TMDB.</p>
+    <p><span data-i18n="footer_data">Data from</span> <a href="https://www.themoviedb.org/" target="_blank">TMDB</a></p>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="i18n.js"></script>
+  <script src="common.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
